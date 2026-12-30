@@ -14,7 +14,7 @@ W=$(mktemp -d "$PWD/.test-backup-XXXXXX")
 export COMPOSE_PROJECT_NAME=cib-test-backup
 cleanup() {
     code=$?
-    cd "$W/copy" && docker compose down -v --remove-orphans >/dev/null 2>&1 || true
+    cd "$W/copy" && docker compose down -v --rmi local --remove-orphans >/dev/null 2>&1 || true
     rm -rf "$W"
     exit "$code"
 }
