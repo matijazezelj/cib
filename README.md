@@ -114,6 +114,21 @@ make clean       # stop and delete all volumes
 
 ---
 
+## Backup and restore
+
+```bash
+make backup                                # writes backups/cib-<time>
+make restore BACKUP=backups/cib-<time>
+```
+
+It holds the check history, Grafana, the checker's data and `.env`. CIB stops for the copy, usually for a few seconds, so that the data is consistent.
+
+- The backup contains the passwords from `.env`. Only your user can read it. Encrypt it before you copy it to another machine.
+- A damaged backup is refused before anything changes.
+- After a complete loss, clone the repository and run `make restore`. It puts `.env` back and starts CIB.
+- An existing `.env` is never overwritten. If yours differs, the restore stops and tells you what to do.
+- `make test-backup` loses and restores a throwaway copy. It needs a machine where CIB isn't running.
+
 ## VIB relationship
 
 CIB complements [VIB](https://github.com/matijazezelj/vib):

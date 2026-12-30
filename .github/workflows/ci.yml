@@ -32,3 +32,5 @@ jobs:
       - name: Build local images
         run: |
           docker compose build
+      - name: Lose all data and restore it from a backup
+        run: make test-backup

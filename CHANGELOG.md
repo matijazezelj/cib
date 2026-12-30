@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `make backup` and `make restore`: the data, Grafana and `.env` in one private folder. A damaged backup is refused before anything changes.
+
+
+### Fixed
+
+- The tiles showed "No data" or old numbers for some time after each scan, because they asked for a graph of the whole period (7 days, a step of up to half an hour) and showed
+  its last step. They now ask for the current value.
+
 ## [0.1.0] — 2026-05-29
 
 ### Added
